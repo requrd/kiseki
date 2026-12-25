@@ -1,4 +1,4 @@
-FROM chinachu/mirakurun:amd64-4.1.2@sha256:de03e81c3419aed5522cf36be30fc073fd4df803c297caf61368fa8a21c329bc
+FROM chinachu/mirakurun:amd64-4.3.0@sha256:acd45f51356063e6be8ce1a6e31e8db4a16b338a817382418e5378a5f5ffc716
 ENV TZ="Asia/Tokyo" \
     SERVER_CONFIG_PATH="/app-config/server.yml" \
     TUNERS_CONFIG_PATH="/app-config/tuners.yml" \
