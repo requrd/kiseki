@@ -1,4 +1,4 @@
-FROM chinachu/mirakurun:amd64-4.1.2
+FROM chinachu/mirakurun:amd64-4.1.2@sha256:de03e81c3419aed5522cf36be30fc073fd4df803c297caf61368fa8a21c329bc
 ENV TZ="Asia/Tokyo" \
     SERVER_CONFIG_PATH="/app-config/server.yml" \
     TUNERS_CONFIG_PATH="/app-config/tuners.yml" \
@@ -7,7 +7,11 @@ ENV TZ="Asia/Tokyo" \
     PROGRAMS_DB_PATH="/app-data/programs.json" \
     DOCKER="YES"
 
-RUN apt-get update && apt-get install -y tini
+# 土台のイメージに残る脆弱性を直す: OS のパッケージ、npm に入っている tar、Mirakurun の proxy-addr
+RUN apt-get update && apt-get upgrade -y && apt-get install -y tini && rm -rf /var/lib/apt/lists/* && \
+    npm install -g npm@11 && \
+    npm update --prefix /app --omit=dev --no-save proxy-addr && \
+    npm cache clean --force
 COPY b25 /usr/local/bin/b25
 COPY libarib25.so.0 /usr/lib/x86_64-linux-gnu/libarib25.so.0
 COPY libpcsclite.so.1.0.0 /usr/lib/x86_64-linux-gnu/libpcsclite.so.1.0.0
